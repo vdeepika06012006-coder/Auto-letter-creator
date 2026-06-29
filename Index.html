@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Auto Letter Creator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            background: #f4f4f4;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            max-width: 700px;
+            margin: auto;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+        }
+        button {
+            background: #007BFF;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+        #letter {
+            margin-top: 20px;
+            border: 1px solid #ccc;
+            padding: 15px;
+            background: #fff;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Auto Letter Creator</h2>
+
+    <input type="text" id="name" placeholder="Your Name">
+    <input type="text" id="address" placeholder="Your Address">
+    <input type="text" id="receiver" placeholder="Receiver Name">
+    <input type="text" id="subject" placeholder="Subject">
+    <textarea id="message" rows="5" placeholder="Enter your message"></textarea>
+
+    <button onclick="createLetter()">Generate Letter</button>
+
+    <div id="letter"></div>
+</div>
+
+<script>
+function createLetter() {
+    let name = document.getElementById("name").value;
+    let address = document.getElementById("address").value;
+    let receiver = document.getElementById("receiver").value;
+    let subject = document.getElementById("subject").value;
+    let message = document.getElementById("message").value;
+
+    let today = new Date().toLocaleDateString();
+
+    let letter = `
+${name}
+${address}
+
+Date: ${today}
+
+To,
+${receiver}
+
+Subject: ${subject}
+
+Dear Sir/Madam,
+
+${message}
+
+Thank you for your time and consideration.
+
+Yours sincerely,
+
+${name}
+`;
+
+    document.getElementById("letter").innerText = letter;
+}
+</script>
+
+</body>
+</html>
